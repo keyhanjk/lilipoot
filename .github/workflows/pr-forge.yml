@@ -1,0 +1,38 @@
+name: PR Forge Autonomous Implementation
+on:
+  pull_request:
+    types: [opened, synchronize, labeled, closed]
+  issues:
+    types: [opened, labeled]
+  issue_comment:
+    types: [created]
+
+concurrency:
+  group: pr-forge-${{ github.event.issue.number || github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  forge:
+    if: |
+      github.actor != 'github-actions[bot]' && github.event.action != 'closed' && (
+        (github.event_name == 'issue_comment' && github.event.comment.user.type != 'Bot' && (contains(github.event.comment.body, '/forge') || contains(github.event.comment.body, '/pr-forge'))) ||
+        (github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'pr-forge')) ||
+        (github.event_name == 'issues' && contains(github.event.issue.labels.*.name, 'pr-forge'))
+      )
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Run PR Forge Bot
+        uses: shubhransh-gupta/pr-forge@v1
+        with:
+          api-key: ${{ secrets.DEEPSEEK_API_KEY }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          max-iterations: "6"
+          auto-commit: "true"
+          post-comment: "true"
