@@ -1,0 +1,30 @@
+C:\Users\keyhan\Desktop\lilipoot
+├── android/
+|  ├── app/
+|  |  └── src/
+|  |     └── main/
+|  |        ├── java/
+|  |        |  └── com/
+|  |        |     └── myapp/
+|  |        └── res/
+|  |           ├── drawable/
+|  |           ├── mipmap-hdpi/
+|  |           ├── mipmap-mdpi/
+|  |           ├── mipmap-xhdpi/
+|  |           ├── mipmap-xxhdpi/
+|  |           ├── mipmap-xxxhdpi/
+|  |           └── values/
+|  └── gradle/
+|     └── wrapper/
+├── ios/
+|  ├── MyApp/
+|  |  └── Images.xcassets/
+|  |     └── AppIcon.appiconset/
+|  └── MyApp.xcodeproj/
+|     └── xcshareddata/
+|        └── xcschemes/
+└── __tests__/
+
+directory: 3839
+
+ignored: directory (186)

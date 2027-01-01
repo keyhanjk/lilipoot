@@ -1,0 +1,8 @@
+[
+  {
+    "id": "tetris",
+    "name": "tetris",
+    "icon": "tetris.png",
+    "entry": "tetris/index.html"
+  }
+]

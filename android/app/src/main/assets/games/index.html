@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Games</title>
+    <style>
+      :root {
+        --bg: #ffffff;
+        --card: #f5f5f5;
+        --text: #1a1a1a;
+        --muted: #777;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121212;
+          --card: #1e1e1e;
+          --text: #eaeaea;
+          --muted: #aaa;
+        }
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        -webkit-tap-highlight-color: transparent;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: 'Vazir', -apple-system, Roboto, sans-serif;
+        padding: 16px;
+        min-height: 100vh;
+        transition: background 0.2s, color 0.2s;
+      }
+      h1 {
+        font-size: 22px;
+        margin-bottom: 16px;
+        font-weight: 700;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 14px;
+      }
+      .card {
+        background: var(--card);
+        border-radius: 16px;
+        padding: 18px 12px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        cursor: pointer;
+        transition: transform 0.12s, box-shadow 0.12s;
+        border: 1px solid transparent;
+      }
+      .card:active {
+        transform: scale(0.96);
+      }
+      .card img {
+        width: 64px;
+        height: 64px;
+        object-fit: contain;
+        border-radius: 12px;
+      }
+      .card .name {
+        font-size: 15px;
+        font-weight: 600;
+        text-align: center;
+      }
+      .empty {
+        color: var(--muted);
+        text-align: center;
+        margin-top: 40px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1 id="title">Games</h1>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" style="display: none">No games found</div>
+
+    <script>
+      // Fallback list in case fetch fails under file://
+      const FALLBACK = [
+        {
+          id: 'tetris',
+          name: 'tetris',
+          icon: 'tetris.png',
+          entry: 'tetris/index.html',
+        },
+      ];
+
+      async function loadManifest() {
+        try {
+          const res = await fetch('manifest.json');
+          if (!res.ok) throw new Error('bad');
+          const data = await res.json();
+          return Array.isArray(data) && data.length ? data : FALLBACK;
+        } catch (e) {
+          return FALLBACK;
+        }
+      }
+
+      function render(games) {
+        const grid = document.getElementById('grid');
+        const empty = document.getElementById('empty');
+        if (!games.length) {
+          empty.style.display = 'block';
+          return;
+        }
+
+        games.forEach(g => {
+          const card = document.createElement('div');
+          card.className = 'card';
+          card.innerHTML = `
+        <img src="${g.icon}" alt="${g.name}" onerror="this.style.opacity=.3">
+        <div class="name">${g.name}</div>
+      `;
+          card.addEventListener('click', () => {
+            // Navigate to the game's own index.html (relative to games/)
+            window.location.href = g.entry;
+          });
+          grid.appendChild(card);
+        });
+      }
+
+      loadManifest().then(render);
+    </script>
+  </body>
+</html>
